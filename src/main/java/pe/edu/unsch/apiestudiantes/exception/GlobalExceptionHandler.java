@@ -3,6 +3,7 @@ package pe.edu.unsch.apiestudiantes.exception;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -36,6 +37,13 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String, Object>> manejarDuplicado(
             DataIntegrityViolationException ex) {
         return construir(HttpStatus.CONFLICT, "El correo ya está registrado");
+    }
+
+    // 401: credenciales incorrectas en el login
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<Map<String, Object>> manejarAutenticacion(
+            AuthenticationException ex) {
+        return construir(HttpStatus.UNAUTHORIZED, "Usuario o contraseña incorrectos");
     }
 
     private ResponseEntity<Map<String, Object>> construir(HttpStatus status, Object mensaje) {
